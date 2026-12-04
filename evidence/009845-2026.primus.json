@@ -1,0 +1,89 @@
+{
+  "recipient": "0x0000000000000000000000000000000000000000",
+  "request": {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/009845-2026",
+    "header": "",
+    "method": "GET",
+    "body": ""
+  },
+  "reponseResolve": [
+    {
+      "keyName": "ocid",
+      "parseType": "",
+      "parsePath": "$.releases[0].ocid"
+    },
+    {
+      "keyName": "releaseId",
+      "parseType": "",
+      "parsePath": "$.releases[0].id"
+    },
+    {
+      "keyName": "published",
+      "parseType": "",
+      "parsePath": "$.releases[0].date"
+    },
+    {
+      "keyName": "tag",
+      "parseType": "",
+      "parsePath": "$.releases[0].tag[0]"
+    },
+    {
+      "keyName": "buyer",
+      "parseType": "",
+      "parsePath": "$.releases[0].buyer.id"
+    },
+    {
+      "keyName": "tenderId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.id"
+    },
+    {
+      "keyName": "noticeId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.documents[2].id"
+    },
+    {
+      "keyName": "noticeType",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.documents[2].noticeType"
+    },
+    {
+      "keyName": "deadline",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.tenderPeriod.endDate"
+    },
+    {
+      "keyName": "amount",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.value.amount"
+    },
+    {
+      "keyName": "currency",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.value.currency"
+    },
+    {
+      "keyName": "status",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.status"
+    },
+    {
+      "keyName": "electronicSubmission",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.submissionTerms.electronicSubmissionPolicy"
+    }
+  ],
+  "data": "{\"amount\":\"750000\",\"buyer\":\"GB-PPON-PLNV-8798-LDMP\",\"currency\":\"GBP\",\"deadline\":\"2026-03-11T11:00:00Z\",\"electronicSubmission\":\"allowed\",\"noticeId\":\"009845-2026\",\"noticeType\":\"UK4\",\"ocid\":\"ocds-h6vhtk-06469e\",\"published\":\"2026-02-04T10:55:27Z\",\"releaseId\":\"009845-2026\",\"status\":\"active\",\"tag\":\"tender\",\"tenderId\":\"P-0921\"}",
+  "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].ocid\",\"reveal_id\":\"ocid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].id\",\"reveal_id\":\"releaseId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].date\",\"reveal_id\":\"published\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tag[0]\",\"reveal_id\":\"tag\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].buyer.id\",\"reveal_id\":\"buyer\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.id\",\"reveal_id\":\"tenderId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.documents[2].id\",\"reveal_id\":\"noticeId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.documents[2].noticeType\",\"reveal_id\":\"noticeType\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.tenderPeriod.endDate\",\"reveal_id\":\"deadline\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.value.amount\",\"reveal_id\":\"amount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.value.currency\",\"reveal_id\":\"currency\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.status\",\"reveal_id\":\"status\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.submissionTerms.electronicSubmissionPolicy\",\"reveal_id\":\"electronicSubmission\"}]",
+  "timestamp": 1796359029025,
+  "additionParams": "{\"algorithmType\":\"mpctls\"}",
+  "attestors": [
+    {
+      "attestorAddr": "0x5ed3176045f68617b0958a61ac1868875c98c14d",
+      "url": "https://primuslabs.xyz"
+    }
+  ],
+  "signatures": [
+    "0x64b334836729e03b394c8608d6b3fc1b2dd4f16de3c5ceb80f962d59b78081fd043a5eb2d50567c85cc32a52d9cdde6ac42dbfc10cd44044cc6645a8b6927e621c"
+  ]
+}

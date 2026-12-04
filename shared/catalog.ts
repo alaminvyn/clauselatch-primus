@@ -16,7 +16,7 @@ export const cases = [
   {
     ocid: 'ocds-h6vhtk-06469e', short: 'Manchester City Council',
     title: 'Office Relocation and Furniture Recycling Services', region: 'North West',
-    labels: ['Hosted capture', 'UK4'], before: null, after: '014535-2026',
+    labels: ['Verified record', 'UK4'], before: '009845-2026', after: '014535-2026',
   },
 ] as const;
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { FormEvent, ReactNode } from 'react';
 import type { Discovery } from '../api/official.ts';
@@ -6,7 +6,7 @@ import { archive } from '../shared/archive.ts';
 import { cases, FTS, OCID, recordUrl } from '../shared/catalog.ts';
 import type { Case } from '../shared/catalog.ts';
 import { compare, MAX_RECEIPT_BYTES, POLICY, SIGNER } from '../shared/verification.ts';
-import type { Comparison, Release } from '../shared/verification.ts';
+import type { Comparison } from '../shared/verification.ts';
 import {
   applyRelease, approvalStatus, approve, editTasks, makeReceipt, newWorkspace,
   readWorkspace, readiness, recordReview, reviewDigest, verifyReceipt,
@@ -40,8 +40,8 @@ const statusNames = { approved: 'Approved', invalidated: 'Approval invalidated',
 const readinessNames = { ready: 'Ready for historical sign-off', 'in-preparation': 'Preparation in progress', stopped: 'Preparation stopped', 'review-required': 'Review required' };
 const statusValue: Record<string, string> = { active: 'Active at publication', complete: 'Complete', cancelled: 'Cancelled', allowed: 'Allowed' };
 const storeKey = (item: Case) => 'clauselatch/workspace/1/' + item.ocid;
-const releaseIds = (item: Case) => [item.after, ...(item.before ? [item.before] : [])];
-const fresh = (item: Case) => newWorkspace(item.before ?? item.after);
+const releaseIds = (item: Case) => [item.before, item.after];
+const fresh = (item: Case) => newWorkspace(item.before);
 function load(item: Case) {
   try {
     const raw = localStorage.getItem(storeKey(item));
@@ -118,31 +118,23 @@ function Lookup({ initial, onKnown }: { initial?: string; onKnown: (item: Case) 
   </section>;
 }
 
-function Compare({ item, change }: { item: Case; change: Comparison | null }) {
+function Compare({ item, change }: { item: Case; change: Comparison }) {
   const latest = archive[item.after].release;
-  const older = item.before ? archive[item.before].release : null;
+  const older = archive[item.before].release;
   return <section className="panel comparison" aria-labelledby="comparison-heading">
-    <div className="panel-heading"><div><h2 id="comparison-heading">{change ? 'Revision comparison' : 'Authenticated release'}</h2>
+    <div className="panel-heading"><div><h2 id="comparison-heading">Revision comparison</h2>
       <p>Selected fields verified against the Primus production signer.</p></div><Tag tone="green" icon="shield">Primus verified</Tag></div>
-    {change && older ? <>
-      <div className="version-bar">
-        <div><span>BEFORE</span><b>{older.id}</b><small>{when.format(new Date(older.published))}</small></div>
-        <Icon name="arrow" size={18} />
-        <div><span>AFTER</span><b>{latest.id}</b><small>{when.format(new Date(latest.published))}</small></div>
-      </div>
-      <div className="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Earlier release</th><th scope="col">Later release</th><th scope="col">Change</th></tr></thead>
-        <tbody>{change.rows.map(row => <tr key={row.key} className={['changed', 'introduced'].includes(row.state) ? 'changed-row' : ''}>
-          <th scope="row">{row.title}</th><td>{valueOf(row.key, row.before, older.values.currency)}</td>
-          <td>{valueOf(row.key, row.after, latest.values.currency)}</td><td><Tag tone={['changed', 'introduced'].includes(row.state) ? 'amber' : ''}>{row.state}</Tag></td>
-        </tr>)}</tbody></table></div>
-      {latest.lot?.awardStatus && <div className="lot-scope"><Icon name="warn" size={16} /><span><strong>Lot {latest.lot.id} only.</strong> The signed award cancellation is scoped to this lot.</span></div>}
-    </> : <div className="single">
-      <dl>{Object.entries(latest.values).map(([key, value]) => <React.Fragment key={key}>
-        <dt>{{ deadline: 'Submission deadline', amount: 'Estimated value', currency: 'Currency', status: 'Tender status', electronicSubmission: 'Electronic submission policy' }[key]}</dt>
-        <dd>{valueOf(key, value, latest.values.currency)}</dd>
-      </React.Fragment>)}</dl>
-      <p>A prior signed release is required to classify a change for this case.</p>
-    </div>}
+    <div className="version-bar">
+      <div><span>BEFORE</span><b>{older.id}</b><small>{when.format(new Date(older.published))}</small></div>
+      <Icon name="arrow" size={18} />
+      <div><span>AFTER</span><b>{latest.id}</b><small>{when.format(new Date(latest.published))}</small></div>
+    </div>
+    <div className="table-wrap"><table><thead><tr><th scope="col">Field</th><th scope="col">Earlier release</th><th scope="col">Later release</th><th scope="col">Change</th></tr></thead>
+      <tbody>{change.rows.map(row => <tr key={row.key} className={['changed', 'introduced'].includes(row.state) ? 'changed-row' : ''}>
+        <th scope="row">{row.title}</th><td>{valueOf(row.key, row.before, older.values.currency)}</td>
+        <td>{valueOf(row.key, row.after, latest.values.currency)}</td><td><Tag tone={['changed', 'introduced'].includes(row.state) ? 'amber' : ''}>{row.state}</Tag></td>
+      </tr>)}</tbody></table></div>
+    {latest.lot?.awardStatus && <div className="lot-scope"><Icon name="warn" size={16} /><span><strong>Lot {latest.lot.id} only.</strong> The signed award cancellation is scoped to this lot.</span></div>}
     <footer className="comparison-footer"><span>Dates displayed in UK time.</span><a href={recordUrl(item.ocid)} target="_blank" rel="noreferrer">Official record <Icon name="upRight" size={14} /></a></footer>
   </section>;
 }
@@ -178,14 +170,14 @@ function App() {
       setFeedback(success);
     } catch (error) { setFeedback(message(error)); }
   }
-  const before = item.before ? archive[item.before] : undefined;
+  const before = archive[item.before];
   const after = archive[item.after];
   const current = archive[ws.active];
   const activeBefore = ws.active === item.after ? before : undefined;
-  const diff = before ? compare(before.release, after.release) : null;
+  const diff = compare(before.release, after.release);
   const decision = readiness(ws, current.release, activeBefore?.release);
   const approval = approvalStatus(ws, current.release, activeBefore?.release);
-  const pending = before && ws.active === before.release.id;
+  const pending = ws.active === before.release.id;
   const needsReview = activeBefore && ws.reviewed !== reviewDigest(activeBefore.release, current.release);
   const completed = ws.tasks.filter(step => step.done).length;
 
@@ -254,7 +246,7 @@ function App() {
               <div className="tender-source"><span><Icon name="clock" size={15} /> Current state unconfirmed</span>
                 <button className="linklike" onClick={() => { setLookupOcid(item.ocid); setTab('discover'); }}>Check official register <Icon name="upRight" size={14} /></button></div>
             </section>
-            {diff?.impacts[0] && <section className="material-callout">
+            {diff.impacts[0] && <section className="material-callout">
               <div className="call-icon"><Icon name="warn" size={21} /></div>
               <div><span>MATERIAL CHANGE</span><h3>{diff.impacts.find(x => x.code === 'lot-cancelled')?.title ?? diff.impacts[0].title}</h3>
                 <p>{diff.impacts.find(x => x.code === 'lot-cancelled')?.action ?? diff.impacts[0].action}</p></div>
@@ -296,19 +288,20 @@ function App() {
             </div>
             <p className="feedback" role="status">{feedback}</p>
             <details className="technical"><summary>Evidence sources and scope</summary>
-              <p>Captures date from {whenUtc.format(new Date(after.release.captured))}. They authenticate selected fields. Review the official register for later releases.</p>
-              <p><a href={after.release.source} target="_blank" rel="noreferrer">Signed API source <Icon name="upRight" size={13} /></a> · Policy {POLICY}</p>
+              <p>Primus authenticates selected fields. Review the official register for later releases.</p>
+              <p><a href={before.release.source} target="_blank" rel="noreferrer">{before.release.id} <Icon name="upRight" size={13} /></a> · Captured {whenUtc.format(new Date(before.release.captured))}</p>
+              <p><a href={after.release.source} target="_blank" rel="noreferrer">{after.release.id} <Icon name="upRight" size={13} /></a> · Captured {whenUtc.format(new Date(after.release.captured))}</p>
+              <p>Policy {POLICY}</p>
             </details>
           </div>
         </div>
       </>}
-      {tab === 'discover' && <>
-        <section className="page-intro"><div><div className="eyebrow">FIND A TENDER</div><h1>Discover procurements</h1><p>Look up government notices and open available evidence from the archive.</p></div></section>
-        <div className="standalone"><Lookup key={lookupOcid ?? 'blank'} initial={lookupOcid} onKnown={select} /></div>
-      </>}
-      {tab === 'verify' && <>
-        <section className="page-intro"><div><div className="eyebrow">PORTABLE EVIDENCE</div><h1>Verify evidence</h1><p>Check an exported package and replay its comparison and approval binding.</p></div></section>
-        <div className="standalone">
+      {tab === 'discover' && <div className="standalone">
+        <section className="page-intro"><div><h1>Discover procurements</h1><p>Find official notices and open signed evidence when available.</p></div></section>
+        <Lookup key={lookupOcid ?? 'blank'} initial={lookupOcid} onKnown={select} />
+      </div>}
+      {tab === 'verify' && <div className="standalone">
+        <section className="page-intro"><div><h1>Verify evidence</h1><p>Check an exported package and replay its comparison and approval binding.</p></div></section>
           <section className="panel import">
             <div className="panel-heading"><div><h2>Import an evidence package</h2><p>ClauseLatch JSON · up to 80 KB</p></div><Icon name="shield" size={24} /></div>
             <div className="upload" onDragOver={event => event.preventDefault()} onDrop={event => {
@@ -330,8 +323,7 @@ function App() {
               <details><summary>Verification details</summary><p>Signer <code>{SIGNER}</code></p><p>Policy {imported.policy} · Capture {whenUtc.format(new Date(imported.releases.current.captured))}</p></details>
             </div>}
           </section>
-        </div>
-      </>}
+      </div>}
     </main>
     <footer className="site-footer"><div className="shell"><span>ClauseLatch</span><span>Official procurement evidence · Primus zkTLS</span><a href="https://github.com/alaminvyn/clauselatch-primus" target="_blank" rel="noreferrer">Technical documentation <Icon name="upRight" size={13} /></a></div></footer>
   </>;

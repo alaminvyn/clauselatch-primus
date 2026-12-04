@@ -12,7 +12,9 @@ ClauseLatch helps suppliers review changes to public procurement notices and bin
 | --- | --- | --- |
 | Northern Ireland Housing Executive | [11,331 original](evidence/011331-2026.primus.json) and [17,981 amendment](evidence/017981-2026.primus.json) | The deadline moved from 3 March to 6 March 2026 at 15:00 UTC. The signed GBP 970,000 estimate stayed the same. |
 | Mid and South Essex NHS Foundation Trust | [71,377 UK4](evidence/071377-2025.primus.json) and [14,615 UK12](evidence/014615-2026.primus.json) | The signed cancellation affects the award for lot 1. The later deadline, amount and currency are unknown in the selected evidence. |
-| Manchester City Council | [14,535 hosted MPC-TLS proof](evidence/014535-2026.primus.json) and [capture observation](evidence/hosted-capture.json) | The amendment authenticates a submission deadline of 1 April 2026 at 11:00 BST. A signed baseline for this example is unavailable in the archive. |
+| Manchester City Council | [009845-2026 baseline](evidence/009845-2026.primus.json) and [014535-2026 amendment](evidence/014535-2026.primus.json) | The deadline moved from 11 March 2026 at 11:00 GMT to 1 April 2026 at 11:00 BST. The signed GBP 750,000 estimate stayed the same. |
+
+[Evidence archive and capture provenance](evidence/README.md)
 
 ## Run and verify
 

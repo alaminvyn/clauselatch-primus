@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "sdkVerified": true,
+  "elapsedMs": 13620,
+  "platform": "linux",
+  "architecture": "x64",
+  "region": "iad1",
+  "node": "v24.22.3",
+  "backend": "ClauseLatch",
+  "release": "009845-2026",
+  "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/009845-2026",
+  "attestedAt": "2026-12-04T04:37:09.025Z",
+  "deadline": "2026-03-11T11:00:00.000Z",
+  "digest": "0x2c48863e3d7647c66b5a49ca08e78f53316549f0dac0b048de155daa68b383fb",
+  "sha256": "7657be5877169ad45981c09bfaa00846cc103880e5a0f5490ad4866765d98f88"
+}

@@ -12,7 +12,8 @@ const earlier = archive['011331-2026'];
 const amended = archive['017981-2026'];
 const essex = archive['071377-2025'];
 const ended = archive['014615-2026'];
-const hosted = archive['014535-2026'];
+const manchesterOriginal = archive['009845-2026'];
+const manchesterAmended = archive['014535-2026'];
 
 function prepared(id: string) {
   const ws = newWorkspace(id);
@@ -20,9 +21,15 @@ function prepared(id: string) {
 }
 
 test('genuine archive and hosted proof yield their expected signed outcomes', () => {
-  assert.equal(Object.keys(archive).length, 5);
-  assert.equal(hosted.release.values.deadline, '2026-04-01T10:00:00.000Z');
-  assert.equal(hosted.release.captured, '2026-12-04T03:59:42.269Z');
+  assert.equal(Object.keys(archive).length, 6);
+  assert.equal(manchesterOriginal.release.captured, '2026-12-04T04:37:09.025Z');
+  assert.equal(manchesterAmended.release.captured, '2026-12-04T03:59:42.269Z');
+  const manchester = compare(manchesterOriginal.release, manchesterAmended.release);
+  assert.deepEqual(manchester.impacts.map(x => [x.code, x.seconds]), [['deadline-extended', 1810800]]);
+  assert.equal(manchester.rows.find(row => row.key === 'amount')?.after, '750000');
+  const ws = applyRelease(newWorkspace(manchesterOriginal.release.id), manchesterOriginal.release, manchesterAmended.release);
+  const receipt = verifyReceipt(JSON.stringify(makeReceipt(manchesterOriginal, manchesterAmended, ws)));
+  assert.deepEqual(receipt.comparison, manchester);
   const delta = compare(earlier.release, amended.release);
   assert.equal(delta.state, 'material');
   assert.deepEqual(delta.impacts.map(x => [x.code, x.seconds]), [['deadline-extended', 259200]]);
