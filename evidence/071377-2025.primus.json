@@ -1,0 +1,99 @@
+{
+  "recipient": "0x0000000000000000000000000000000000000000",
+  "request": {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/071377-2025",
+    "header": "",
+    "method": "GET",
+    "body": ""
+  },
+  "reponseResolve": [
+    {
+      "keyName": "ocid",
+      "parseType": "",
+      "parsePath": "$.releases[0].ocid"
+    },
+    {
+      "keyName": "releaseId",
+      "parseType": "",
+      "parsePath": "$.releases[0].id"
+    },
+    {
+      "keyName": "published",
+      "parseType": "",
+      "parsePath": "$.releases[0].date"
+    },
+    {
+      "keyName": "tag",
+      "parseType": "",
+      "parsePath": "$.releases[0].tag[0]"
+    },
+    {
+      "keyName": "buyer",
+      "parseType": "",
+      "parsePath": "$.releases[0].buyer.id"
+    },
+    {
+      "keyName": "tenderId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.id"
+    },
+    {
+      "keyName": "noticeId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.documents[1].id"
+    },
+    {
+      "keyName": "noticeType",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.documents[1].noticeType"
+    },
+    {
+      "keyName": "deadline",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.tenderPeriod.endDate"
+    },
+    {
+      "keyName": "amount",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.value.amount"
+    },
+    {
+      "keyName": "currency",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.value.currency"
+    },
+    {
+      "keyName": "status",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.status"
+    },
+    {
+      "keyName": "electronicSubmission",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.submissionTerms.electronicSubmissionPolicy"
+    },
+    {
+      "keyName": "lotId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.lots[0].id"
+    },
+    {
+      "keyName": "lotStatus",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.lots[0].status"
+    }
+  ],
+  "data": "{\"amount\":\"16200000.00\",\"buyer\":\"GB-PPON-PBVJ-9475-ZCMD\",\"currency\":\"GBP\",\"deadline\":\"2025-11-13T18:00:00Z\",\"electronicSubmission\":\"allowed\",\"lotId\":\"1\",\"lotStatus\":\"active\",\"noticeId\":\"071377-2025\",\"noticeType\":\"UK4\",\"ocid\":\"ocds-h6vhtk-059f5b\",\"published\":\"2025-11-05T16:08:13Z\",\"releaseId\":\"071377-2025\",\"status\":\"active\",\"tag\":\"tenderUpdate\",\"tenderId\":\"C363967\"}",
+  "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].ocid\",\"reveal_id\":\"ocid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].id\",\"reveal_id\":\"releaseId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].date\",\"reveal_id\":\"published\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tag[0]\",\"reveal_id\":\"tag\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].buyer.id\",\"reveal_id\":\"buyer\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.id\",\"reveal_id\":\"tenderId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.documents[1].id\",\"reveal_id\":\"noticeId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.documents[1].noticeType\",\"reveal_id\":\"noticeType\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.tenderPeriod.endDate\",\"reveal_id\":\"deadline\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.value.amount\",\"reveal_id\":\"amount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.value.currency\",\"reveal_id\":\"currency\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.status\",\"reveal_id\":\"status\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.submissionTerms.electronicSubmissionPolicy\",\"reveal_id\":\"electronicSubmission\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.lots[0].id\",\"reveal_id\":\"lotId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.lots[0].status\",\"reveal_id\":\"lotStatus\"}]",
+  "timestamp": 1796355843171,
+  "additionParams": "{\"algorithmType\":\"mpctls\"}",
+  "attestors": [
+    {
+      "attestorAddr": "0x5ed3176045f68617b0958a61ac1868875c98c14d",
+      "url": "https://primuslabs.xyz"
+    }
+  ],
+  "signatures": [
+    "0x9a5a57722c5e1050ec3c4c33c5d4f115412ef8cc7e26564bd5f36962ad43e4f134c02d6a7a2767cc2c116a30b36f0170de81fbf3319b0338d0398ed9d88166481b"
+  ]
+}

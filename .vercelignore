@@ -1,0 +1,9 @@
+.private/
+.vercel/
+.env*
+.pnpm-store/
+node_modules/
+builder_references*.zip
+tests/
+feasibility/node_modules/
+output/

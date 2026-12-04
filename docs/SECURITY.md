@@ -1,0 +1,11 @@
+# Security, trust and product limits
+
+ClauseLatch pins the official Primus production signer and enforces the signed government origin, release identifiers, request shape, extraction rules and attestation timestamps. The signer establishes the authenticity of its selected disclosure. It does not establish the entire procurement record, delivery guarantees, or a decision made by a government buyer.
+
+- The archive contains historical examples. A capture timestamp records when Primus read the release. A publication timestamp comes from the signed notice. “Current state unconfirmed” applies to every archived workspace.
+- Official discovery uses a read-only HTTPS API with a fixed origin, a validated OCID, redirect rejection, a 6.5-second timeout, bounded concurrency and response limits. The app labels its results unverified and presents the latest returned record distinctly from the authenticated workspace. Lookup cannot trigger a Primus charge.
+- Proof verification checks the production signer, selected disclosure, deterministic normalization and supported release relationships. Receipt imports have an 80 KB input cap and an allowlisted proof format. Unsupported releases, malformed evidence and changed derived fields are rejected.
+- Approval is browser-local state. Its digest helps verify the binding and consistency of the local record. It is not a user identity signature or a shared authorization system. A person who can edit their own storage can construct a different internally consistent local decision.
+- Material changes can invalidate approvals. Unknown critical values require review. The UK12 example establishes cancellation of the signed lot award. The absent fields in the termination release remain unknown.
+- Fresh attestation capture is operator-controlled. The live smoke endpoint used fixed source selection, Vercel Secrets, a short expiration and an authenticated request. The public app ships no capture capability or browser credentials. The optional operator runner uses a persistent local attempt ledger and an independent provider quota check.
+- The app gives no determination of legal eligibility, procurement compliance, bid acceptance or current availability. Review the publisher's current record for those decisions.

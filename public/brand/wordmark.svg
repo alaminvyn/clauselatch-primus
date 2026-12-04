@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 52" role="img" aria-labelledby="name">
+  <title id="name">ClauseLatch</title>
+  <g transform="translate(2 2)">
+    <rect x="2" y="2" width="44" height="44" rx="11" fill="#274638"/>
+    <path d="M24 13h-7l-6 6v10l6 6h7M28 13h3l6 6v10l-6 6h-7" fill="none" stroke="#faf7eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M19 24h10l-4-4m4 4-4 4" fill="none" stroke="#e3b65f" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="61" y="36" fill="#274638" font-family="Georgia, serif" font-size="32" letter-spacing="-1.1">ClauseLatch</text>
+</svg>

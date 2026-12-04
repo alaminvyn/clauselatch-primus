@@ -3,3 +3,6 @@
 node_modules/
 /.pnpm-store/
 /builder_references*.zip
+.vercel/
+.env*
+dist/

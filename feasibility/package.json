@@ -1,5 +1,5 @@
 {
-  "name": "tendertrace-feasibility",
+  "name": "clauselatch-feasibility",
   "version": "0.1.0",
   "private": true,
   "scripts": { "replay": "node replay.cjs" },

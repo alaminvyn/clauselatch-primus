@@ -1,4 +1,4 @@
-# TenderTrace feasibility evidence
+# ClauseLatch feasibility evidence
 
 Four native MPC-TLS attestations from the official Find a Tender API cover two historical procurement changes. Primus Core SDK `0.3.9` generated and verified the proofs. The replay independently recovers the production signer `0x5Ed3176045F68617B0958a61ac1868875C98C14d` and checks the exact signed HTTPS request, JSON paths, and field bindings. [Primus Core SDK](https://github.com/primus-labs/zktls-core-sdk) · [Primus verification reference](https://github.com/primus-labs/zktls-att-verification) · [GOV.UK OCDS documentation](https://www.gov.uk/government/publications/open-contracting)
 

@@ -1,0 +1,94 @@
+{
+  "recipient": "0x0000000000000000000000000000000000000000",
+  "request": {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/014535-2026",
+    "header": "",
+    "method": "GET",
+    "body": ""
+  },
+  "reponseResolve": [
+    {
+      "keyName": "ocid",
+      "parseType": "",
+      "parsePath": "$.releases[0].ocid"
+    },
+    {
+      "keyName": "releaseId",
+      "parseType": "",
+      "parsePath": "$.releases[0].id"
+    },
+    {
+      "keyName": "published",
+      "parseType": "",
+      "parsePath": "$.releases[0].date"
+    },
+    {
+      "keyName": "tag",
+      "parseType": "",
+      "parsePath": "$.releases[0].tag[0]"
+    },
+    {
+      "keyName": "buyer",
+      "parseType": "",
+      "parsePath": "$.releases[0].buyer.id"
+    },
+    {
+      "keyName": "tenderId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.id"
+    },
+    {
+      "keyName": "noticeId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.documents[2].id"
+    },
+    {
+      "keyName": "noticeType",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.documents[2].noticeType"
+    },
+    {
+      "keyName": "deadline",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.tenderPeriod.endDate"
+    },
+    {
+      "keyName": "amount",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.value.amount"
+    },
+    {
+      "keyName": "currency",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.value.currency"
+    },
+    {
+      "keyName": "status",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.status"
+    },
+    {
+      "keyName": "electronicSubmission",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.submissionTerms.electronicSubmissionPolicy"
+    },
+    {
+      "keyName": "amendmentId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.amendments[0].id"
+    }
+  ],
+  "data": "{\"amendmentId\":\"014535-2026\",\"amount\":\"750000\",\"buyer\":\"GB-PPON-PLNV-8798-LDMP\",\"currency\":\"GBP\",\"deadline\":\"2026-04-01T11:00:00+01:00\",\"electronicSubmission\":\"allowed\",\"noticeId\":\"014535-2026\",\"noticeType\":\"UK4\",\"ocid\":\"ocds-h6vhtk-06469e\",\"published\":\"2026-02-17T17:37:41Z\",\"releaseId\":\"014535-2026\",\"status\":\"active\",\"tag\":\"tenderUpdate\",\"tenderId\":\"P-0921\"}",
+  "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].ocid\",\"reveal_id\":\"ocid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].id\",\"reveal_id\":\"releaseId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].date\",\"reveal_id\":\"published\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tag[0]\",\"reveal_id\":\"tag\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].buyer.id\",\"reveal_id\":\"buyer\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.id\",\"reveal_id\":\"tenderId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.documents[2].id\",\"reveal_id\":\"noticeId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.documents[2].noticeType\",\"reveal_id\":\"noticeType\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.tenderPeriod.endDate\",\"reveal_id\":\"deadline\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.value.amount\",\"reveal_id\":\"amount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.value.currency\",\"reveal_id\":\"currency\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.status\",\"reveal_id\":\"status\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.submissionTerms.electronicSubmissionPolicy\",\"reveal_id\":\"electronicSubmission\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.amendments[0].id\",\"reveal_id\":\"amendmentId\"}]",
+  "timestamp": 1796356782269,
+  "additionParams": "{\"algorithmType\":\"mpctls\"}",
+  "attestors": [
+    {
+      "attestorAddr": "0x5ed3176045f68617b0958a61ac1868875c98c14d",
+      "url": "https://primuslabs.xyz"
+    }
+  ],
+  "signatures": [
+    "0x01bcd61264251e6d493745400098e30b7ae68cf50a75daf644ba753b85547a325d559f9392322930b49c69852546159c0074be612ea27129e56997cdcd7efdf71b"
+  ]
+}
