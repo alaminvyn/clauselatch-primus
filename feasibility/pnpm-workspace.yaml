@@ -1,0 +1,3 @@
+# Keep the standalone evidence replay on the patched WebSocket release.
+overrides:
+  '@ethersproject/providers@5.8.0>ws': 8.23.1

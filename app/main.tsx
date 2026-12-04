@@ -70,15 +70,19 @@ function Lookup({ initial, onKnown }: { initial?: string; onKnown: (item: Case) 
   const [error, setError] = useState('');
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort(), []);
-  async function find(event: FormEvent) {
-    event.preventDefault();
-    const identifier = query.trim().toLowerCase();
-    if (!OCID.test(identifier)) { setError('Enter a Find a Tender OCID, such as ocds-h6vhtk-064b01.'); setRecord(undefined); return; }
+  async function find(value: string) {
     request.current?.abort();
+    request.current = null;
+    setRecord(undefined);
+    const identifier = value.trim().toLowerCase();
+    if (!OCID.test(identifier)) {
+      setBusy(false);
+      setError('Enter a Find a Tender OCID, such as ocds-h6vhtk-064b01.');
+      return;
+    }
     const controller = new AbortController();
     request.current = controller;
     setBusy(true);
-    setRecord(undefined);
     setError('');
     try {
       const answer = await fetch('/api/official?ocid=' + encodeURIComponent(identifier), { signal: controller.signal });
@@ -95,11 +99,16 @@ function Lookup({ initial, onKnown }: { initial?: string; onKnown: (item: Case) 
   const known = record && cases.find(item => item.ocid === record.ocid);
   return <section className="panel lookup">
     <div className="panel-heading"><div><h2>Find an official record</h2><p>Look up a UK procurement by its Find a Tender OCID.</p></div><Icon name="search" size={22} /></div>
-    <form className="fieldline" onSubmit={find}>
+    <form className="fieldline" onSubmit={event => { event.preventDefault(); void find(query); }}>
       <label className="sr-only" htmlFor="ocid">Procurement identifier</label>
       <input id="ocid" spellCheck={false} value={query} onChange={event => setQuery(event.target.value)} placeholder="ocds-h6vhtk-064b01" maxLength={40} />
       <button className="button primary" disabled={busy}>{busy ? 'Checking…' : 'Look up'}</button>
     </form>
+    <div className="lookup-examples" role="group" aria-label="Archived examples">
+      <span>Try an archived example</span>
+      {cases.map(item => <button key={item.ocid} type="button" className="button secondary" disabled={busy}
+        onClick={() => { setQuery(item.ocid); void find(item.ocid); }}>{item.short}</button>)}
+    </div>
     {error && <p className="inline-error" role="alert">{error}</p>}
     {record && latest && <>
       <div className="lookup-result">

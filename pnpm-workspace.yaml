@@ -1,0 +1,3 @@
+# Ethers 5 pins an affected WebSocket release.
+overrides:
+  '@ethersproject/providers@5.8.0>ws': 8.23.1

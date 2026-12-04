@@ -10,7 +10,7 @@
 
 ## Discover official notices
 
-Select **Discover**, enter a Find a Tender OCID such as `ocds-h6vhtk-064b01`, and select **Look up**. The returned notice chronology is ordinary official discovery data. Use **Open signed case** when the archive has evidence for that procurement.
+In **Discover**, select an archived example or enter a Find a Tender OCID and select **Look up**. The returned notice chronology is ordinary official discovery data. Use **Open signed case** when the archive has evidence for that procurement.
 
 ## Export and independently verify
 

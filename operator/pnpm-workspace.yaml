@@ -1,0 +1,9 @@
+# Exact exception for the current audited tar security release.
+minimumReleaseAgeExclude:
+  - tar@8.1.2
+overrides:
+  '@ethersproject/providers@5.8.0>ws': 8.23.1
+  # node-gyp uses tar only when preparing native build headers.
+  'node-gyp@13.1.0>tar': 8.1.2
+patchedDependencies:
+  node-gyp@13.1.0: patches/node-gyp@13.1.0.patch

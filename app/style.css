@@ -165,6 +165,9 @@ details summary { cursor: pointer; color: var(--forest); }
 .standalone .panel-heading > svg { color: var(--forest); flex: none; }
 .lookup .fieldline { margin-top: 18px; }
 .lookup .fieldline > * { min-height: 42px; }
+.lookup-examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.lookup-examples span { flex-basis: 100%; color: var(--muted); font-size: .78rem; }
+.lookup-examples .button { min-height: 38px; padding: 6px 9px; font-size: .75rem; text-align: left; }
 .lookup-result, .import-result { margin-top: 15px; padding: 13px; border: 1px solid var(--line); background: #f4f5ec; border-radius: 8px; }
 .lookup-result h3, .import-result h3 { margin: 7px 0 3px; }
 .lookup-result p, .import-result p { font-size: .87rem; margin-bottom: 5px; }
