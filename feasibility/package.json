@@ -1,0 +1,7 @@
+{
+  "name": "tendertrace-feasibility",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": { "replay": "node replay.cjs" },
+  "dependencies": { "ethers": "5.8.0" }
+}

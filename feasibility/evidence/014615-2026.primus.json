@@ -1,0 +1,84 @@
+{
+  "recipient": "0x0000000000000000000000000000000000000000",
+  "request": {
+    "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/014615-2026",
+    "header": "",
+    "method": "GET",
+    "body": ""
+  },
+  "reponseResolve": [
+    {
+      "keyName": "ocid",
+      "parseType": "",
+      "parsePath": "$.releases[0].ocid"
+    },
+    {
+      "keyName": "releaseId",
+      "parseType": "",
+      "parsePath": "$.releases[0].id"
+    },
+    {
+      "keyName": "published",
+      "parseType": "",
+      "parsePath": "$.releases[0].date"
+    },
+    {
+      "keyName": "tag",
+      "parseType": "",
+      "parsePath": "$.releases[0].tag[0]"
+    },
+    {
+      "keyName": "tenderId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.id"
+    },
+    {
+      "keyName": "noticeId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.documents[0].id"
+    },
+    {
+      "keyName": "noticeType",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.documents[0].noticeType"
+    },
+    {
+      "keyName": "status",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.status"
+    },
+    {
+      "keyName": "lotId",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.lots[0].id"
+    },
+    {
+      "keyName": "lotStatus",
+      "parseType": "",
+      "parsePath": "$.releases[0].tender.lots[0].status"
+    },
+    {
+      "keyName": "awardStatus",
+      "parseType": "",
+      "parsePath": "$.releases[0].awards[0].status"
+    },
+    {
+      "keyName": "awardLotId",
+      "parseType": "",
+      "parsePath": "$.releases[0].awards[0].relatedLots[0]"
+    }
+  ],
+  "data": "{\"awardLotId\":\"1\",\"awardStatus\":\"cancelled\",\"lotId\":\"1\",\"lotStatus\":\"complete\",\"noticeId\":\"014615-2026\",\"noticeType\":\"UK12\",\"ocid\":\"ocds-h6vhtk-059f5b\",\"published\":\"2026-02-18T10:13:13Z\",\"releaseId\":\"014615-2026\",\"status\":\"complete\",\"tag\":\"tenderCancellation\",\"tenderId\":\"C363967\"}",
+  "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].ocid\",\"reveal_id\":\"ocid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].id\",\"reveal_id\":\"releaseId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].date\",\"reveal_id\":\"published\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tag[0]\",\"reveal_id\":\"tag\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.id\",\"reveal_id\":\"tenderId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.documents[0].id\",\"reveal_id\":\"noticeId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.documents[0].noticeType\",\"reveal_id\":\"noticeType\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.status\",\"reveal_id\":\"status\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.lots[0].id\",\"reveal_id\":\"lotId\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].tender.lots[0].status\",\"reveal_id\":\"lotStatus\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].awards[0].status\",\"reveal_id\":\"awardStatus\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.releases[0].awards[0].relatedLots[0]\",\"reveal_id\":\"awardLotId\"}]",
+  "timestamp": 1796355866719,
+  "additionParams": "{\"algorithmType\":\"mpctls\"}",
+  "attestors": [
+    {
+      "attestorAddr": "0x5ed3176045f68617b0958a61ac1868875c98c14d",
+      "url": "https://primuslabs.xyz"
+    }
+  ],
+  "signatures": [
+    "0xd5fbab29e2e89536bab71fe016900f20d76419a1a0927d493f44650a023d4ee81823df9026c04220dbce79d225207d660144bcf1cf13bc4e8b7ec8109774d6621b"
+  ]
+}

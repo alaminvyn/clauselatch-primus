@@ -1,0 +1,186 @@
+{
+  "signer": "0x5Ed3176045F68617B0958a61ac1868875C98C14d",
+  "reports": [
+    {
+      "before": {
+        "amount": "970000",
+        "buyer": "GB-PPON-PTYV-8666-PQQY",
+        "currency": "GBP",
+        "deadline": "2026-03-03T15:00:00.000Z",
+        "electronicSubmission": "allowed",
+        "noticeId": "011331-2026",
+        "noticeType": "UK4",
+        "ocid": "ocds-h6vhtk-064b01",
+        "published": "2026-02-09T12:04:47.000Z",
+        "releaseId": "011331-2026",
+        "status": "active",
+        "tag": "tender",
+        "tenderId": "P0552",
+        "source": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/011331-2026",
+        "attestedAt": "2026-12-04T03:41:46.612Z",
+        "evidenceDigest": "0x6cc7e2e12271cf50b57c786745e305b55f4cf52d793aa3de924b244bcc074651"
+      },
+      "after": {
+        "amendmentId": "017981-2026",
+        "amount": "970000",
+        "buyer": "GB-PPON-PTYV-8666-PQQY",
+        "currency": "GBP",
+        "deadline": "2026-03-06T15:00:00.000Z",
+        "electronicSubmission": "allowed",
+        "noticeId": "017981-2026",
+        "noticeType": "UK4",
+        "ocid": "ocds-h6vhtk-064b01",
+        "published": "2026-02-27T14:28:04.000Z",
+        "releaseId": "017981-2026",
+        "status": "active",
+        "tag": "tenderUpdate",
+        "tenderId": "P0552",
+        "source": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/017981-2026",
+        "attestedAt": "2026-12-04T03:42:55.846Z",
+        "evidenceDigest": "0xd1a2f9ef5f80744bfcbfbee7d06498402b085fad0b748e5a8f607dd382bc2d52"
+      },
+      "comparison": {
+        "policyVersion": "feasibility-1",
+        "classification": "material",
+        "reviewRequired": true,
+        "criticalUnknown": [],
+        "impacts": [
+          {
+            "code": "deadline-extended",
+            "seconds": 259200,
+            "action": "replan-submission"
+          }
+        ],
+        "changes": {
+          "deadline": {
+            "from": "2026-03-03T15:00:00.000Z",
+            "to": "2026-03-06T15:00:00.000Z",
+            "state": "changed"
+          },
+          "amount": {
+            "from": "970000",
+            "to": "970000",
+            "state": "unchanged"
+          },
+          "currency": {
+            "from": "GBP",
+            "to": "GBP",
+            "state": "unchanged"
+          },
+          "status": {
+            "from": "active",
+            "to": "active",
+            "state": "unchanged"
+          },
+          "electronicSubmission": {
+            "from": "allowed",
+            "to": "allowed",
+            "state": "unchanged"
+          }
+        }
+      }
+    },
+    {
+      "before": {
+        "amount": "16200000",
+        "buyer": "GB-PPON-PBVJ-9475-ZCMD",
+        "currency": "GBP",
+        "deadline": "2025-11-13T18:00:00.000Z",
+        "electronicSubmission": "allowed",
+        "lotId": "1",
+        "lotStatus": "active",
+        "noticeId": "071377-2025",
+        "noticeType": "UK4",
+        "ocid": "ocds-h6vhtk-059f5b",
+        "published": "2025-11-05T16:08:13.000Z",
+        "releaseId": "071377-2025",
+        "status": "active",
+        "tag": "tenderUpdate",
+        "tenderId": "C363967",
+        "source": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/071377-2025",
+        "attestedAt": "2026-12-04T03:44:03.171Z",
+        "evidenceDigest": "0x642b0294f5ba61bccdbf58af6a104e2028382c75cc952ad7ba977bbea362873c"
+      },
+      "after": {
+        "awardLotId": "1",
+        "awardStatus": "cancelled",
+        "lotId": "1",
+        "lotStatus": "complete",
+        "noticeId": "014615-2026",
+        "noticeType": "UK12",
+        "ocid": "ocds-h6vhtk-059f5b",
+        "published": "2026-02-18T10:13:13.000Z",
+        "releaseId": "014615-2026",
+        "status": "complete",
+        "tag": "tenderCancellation",
+        "tenderId": "C363967",
+        "source": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages/014615-2026",
+        "attestedAt": "2026-12-04T03:44:26.719Z",
+        "evidenceDigest": "0x821fe5037d9c3c7291402fc9ccaac7a227926d4ca3a9af6c8b38edefc5d66881"
+      },
+      "comparison": {
+        "policyVersion": "feasibility-1",
+        "classification": "material",
+        "reviewRequired": true,
+        "criticalUnknown": [
+          "deadline",
+          "amount",
+          "currency"
+        ],
+        "impacts": [
+          {
+            "code": "tender-status-changed",
+            "action": "review-bid-decision"
+          },
+          {
+            "code": "lot-award-cancelled",
+            "lotId": "1",
+            "action": "stop-preparation-for-lot"
+          }
+        ],
+        "changes": {
+          "deadline": {
+            "from": "2025-11-13T18:00:00.000Z",
+            "to": null,
+            "state": "unknown"
+          },
+          "amount": {
+            "from": "16200000",
+            "to": null,
+            "state": "unknown"
+          },
+          "currency": {
+            "from": "GBP",
+            "to": null,
+            "state": "unknown"
+          },
+          "status": {
+            "from": "active",
+            "to": "complete",
+            "state": "changed"
+          },
+          "electronicSubmission": {
+            "from": "allowed",
+            "to": null,
+            "state": "unknown"
+          }
+        }
+      }
+    }
+  ],
+  "rejectedCases": [
+    "altered signed deadline",
+    "altered signed amount",
+    "altered signed ocid",
+    "altered signed releaseId",
+    "altered signed source URL",
+    "altered signed field path",
+    "invalid signature",
+    "valid signature from an untrusted signer",
+    "untrusted signer metadata",
+    "different procurement",
+    "reverse release ordering",
+    "duplicate release replay"
+  ],
+  "replayHash": "e63da109c692c105891955ed1fa7bb68f3bce6a96c7c722f7ca269bd22d82b35"
+}
